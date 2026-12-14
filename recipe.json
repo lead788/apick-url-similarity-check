@@ -1,0 +1,61 @@
+{
+  "id": "apick-url-similarity-check",
+  "bin": "url-similarity-check",
+  "title": "두 URL 내용 유사도 비교",
+  "description": "두 페이지의 내용이 얼마나 비슷한지 점수로 비교합니다. 도용·중복 콘텐츠 점검에 씁니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "URL1",
+    "alias": [
+      "url1"
+    ],
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/url_similarity",
+      "params": {
+        "url1": "{input}",
+        "url2": "{col.URL2}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "URL2",
+      "path": [
+        "$extra",
+        "URL2"
+      ]
+    },
+    {
+      "name": "유사도",
+      "path": [
+        "similarity",
+        "score"
+      ],
+      "fmt": "num"
+    }
+  ],
+  "flags": [
+    {
+      "label": "유사도 높음",
+      "when": [
+        {
+          "col": "유사도",
+          "op": "ge",
+          "value": 80
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "유사도 80 이상"
+    }
+  ]
+}

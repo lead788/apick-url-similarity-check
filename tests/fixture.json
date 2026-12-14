@@ -1,0 +1,35 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "URL1",
+  "sampleCsv": "URL1,URL2\r\nhttps://example.com/a,https://example.org/b\r\n",
+  "sampleValues": [
+    "https://example.com/a"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/url_similarity": {
+      "similarity": 87.5,
+      "cost": 10
+    }
+  },
+  "expect": {
+    "유사도": 87.5
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com/a",
+      "URL2": "https://example.org/b",
+      "유사도": 87.5,
+      "처리상태": "완료",
+      "플래그": "유사도 높음"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/url_similarity"
+  ],
+  "expectedFirstParams": {
+    "url1": "https://example.com/a",
+    "url2": "https://example.org/b"
+  }
+}
