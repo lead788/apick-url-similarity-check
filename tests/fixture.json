@@ -9,20 +9,24 @@
   "sampleOptions": {},
   "mock": {
     "/rest/url_similarity": {
-      "similarity": 87.5,
+      "style": 0.8,
+      "structural": 0.9,
+      "total": 0.875,
       "cost": 10
     }
   },
   "expect": {
-    "유사도": 87.5
+    "유사도": 0.875
   },
   "expectedRows": [
     {
       "입력값": "https://example.com/a",
       "URL2": "https://example.org/b",
-      "유사도": 87.5,
+      "유사도": 0.875,
+      "구조 유사도": 0.9,
+      "스타일 유사도": 0.8,
       "처리상태": "완료",
-      "플래그": "유사도 높음"
+      "플래그": ""
     }
   ],
   "expectedEndpoints": [

@@ -34,8 +34,23 @@
     {
       "name": "유사도",
       "path": [
+        "total",
         "similarity",
         "score"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "구조 유사도",
+      "path": [
+        "structural"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "스타일 유사도",
+      "path": [
+        "style"
       ],
       "fmt": "num"
     }
